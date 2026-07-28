@@ -1,0 +1,283 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "User account and role details.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "role": {
+          "type": "string",
+          "enum": ["manager", "receptionist"]
+        },
+        "branch": {
+          "type": "string",
+          "enum": ["Annex", "Ayigya"]
+        },
+        "createdAt": {
+          "type": "string",
+          "maxLength": 50
+        }
+      },
+      "required": ["email", "name", "role", "createdAt"]
+    },
+    "Setting": {
+      "title": "Global Settings",
+      "description": "Global operational settings, including secure branch IP addresses.",
+      "type": "object",
+      "properties": {
+        "annexIp": {
+          "type": "string",
+          "maxLength": 45
+        },
+        "ayigyaIp": {
+          "type": "string",
+          "maxLength": 45
+        },
+        "updatedAt": {
+          "type": "string",
+          "maxLength": 50
+        }
+      },
+      "required": ["annexIp", "ayigyaIp", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "Audit Log",
+      "description": "System audit logs for user actions.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "userName": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "userRole": {
+          "type": "string",
+          "maxLength": 50
+        },
+        "branch": {
+          "type": "string",
+          "maxLength": 50
+        },
+        "action": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "details": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "timestamp": {
+          "type": "string",
+          "maxLength": 50
+        }
+      },
+      "required": ["userId", "userName", "userRole", "branch", "action", "details", "timestamp"]
+    },
+    "Room": {
+      "title": "Room",
+      "description": "Nabslodge branch room definitions.",
+      "type": "object",
+      "properties": {
+        "roomNumber": {
+          "type": "string",
+          "maxLength": 10
+        },
+        "type": {
+          "type": "string",
+          "maxLength": 50
+        },
+        "branch": {
+          "type": "string",
+          "enum": ["Annex", "Ayigya"]
+        },
+        "status": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "price": {
+          "type": "number"
+        }
+      },
+      "required": ["roomNumber", "type", "branch", "status", "price"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Guest reservation records.",
+      "type": "object",
+      "properties": {
+        "guestName": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "roomNumber": {
+          "type": "string",
+          "maxLength": 10
+        },
+        "branch": {
+          "type": "string",
+          "enum": ["Annex", "Ayigya"]
+        },
+        "checkInDate": {
+          "type": "string",
+          "maxLength": 50
+        },
+        "checkOutDate": {
+          "type": "string",
+          "maxLength": 50
+        },
+        "status": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "totalAmount": {
+          "type": "number"
+        }
+      },
+      "required": ["guestName", "roomNumber", "branch", "checkInDate", "checkOutDate", "status", "totalAmount"]
+    },
+    "MonthlyReport": {
+      "title": "Monthly Report",
+      "description": "Static historical compiled monthly financial and occupancy reports.",
+      "type": "object",
+      "properties": {
+        "totalRevenue": {
+          "type": "number"
+        },
+        "totalBookingsCount": {
+          "type": "number"
+        },
+        "averageOccupancyRate": {
+          "type": "number"
+        },
+        "closedAt": {
+          "type": "string",
+          "maxLength": 50
+        },
+        "closedBy": {
+          "type": "string",
+          "maxLength": 100
+        }
+      },
+      "required": ["totalRevenue", "totalBookingsCount", "averageOccupancyRate", "closedAt", "closedBy"]
+    },
+    "ActivityLedger": {
+      "title": "Activity Ledger",
+      "description": "Walk-in activity billing and ledger records.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 50
+        },
+        "guestName": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "guestPhone": {
+          "type": "string",
+          "maxLength": 50
+        },
+        "serviceType": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "totalPrice": {
+          "type": "number"
+        },
+        "amountPaid": {
+          "type": "number"
+        },
+        "paymentStatus": {
+          "type": "string",
+          "enum": ["Paid", "Partial"]
+        },
+        "receptionistId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "receptionistName": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "branch": {
+          "type": "string",
+          "enum": ["Annex", "Ayigya"]
+        },
+        "timestamp": {
+          "type": "string",
+          "maxLength": 50
+        }
+      },
+      "required": ["id", "guestName", "serviceType", "totalPrice", "amountPaid", "paymentStatus", "receptionistId", "receptionistName", "branch", "timestamp"]
+    },
+    "ActivityCatalogItem": {
+      "title": "Activity Catalog Item",
+      "description": "Dynamic service catalog for walk-in activities with assigned flat prices.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 50
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "price": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "maxLength": 50
+        }
+      },
+      "required": ["id", "name", "price", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Collection of user role profiles."
+    },
+    "/settings/{settingId}": {
+      "schema": "Setting",
+      "description": "Collection of global operational settings."
+    },
+    "/auditLogs/{logId}": {
+      "schema": "AuditLog",
+      "description": "System audit logging records."
+    },
+    "/rooms/{roomId}": {
+      "schema": "Room",
+      "description": "Collection of physical rooms across both branches."
+    },
+    "/bookings/{bookingId}": {
+      "schema": "Booking",
+      "description": "Guest booking and check-in records."
+    },
+    "/monthly_reports/{reportId}": {
+      "schema": "MonthlyReport",
+      "description": "Collection of finalized monthly financial and occupancy reports."
+    },
+    "/ActivityLedger/{transactionId}": {
+      "schema": "ActivityLedger",
+      "description": "Collection of walk-in activity revenue ledger transactions."
+    },
+    "/ActivityCatalog/{serviceId}": {
+      "schema": "ActivityCatalogItem",
+      "description": "Collection of dynamic service catalog items for walk-in activities."
+    }
+  }
+}

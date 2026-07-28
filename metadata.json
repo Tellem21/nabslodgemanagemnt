@@ -1,0 +1,6 @@
+{
+  "name": "Nabslodge Management Portal",
+  "description": "A unified, role-based hospitality management portal for Nabslodge Annex and Nabslodge Ayigya.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
